@@ -32,13 +32,42 @@ class FinderSync: FIFinderSync {
 
     private func makeMenu() -> NSMenu {
         let menu = NSMenu(title: "")
-        let doc = NSMenuItem(title: "新建文档", action: nil, keyEquivalent: "")
-        let submenu = NSMenu(title: "")
-        submenu.addItem(makeItem("txt", #selector(createTxt)))
-        submenu.addItem(makeItem("md", #selector(createMd)))
-        doc.submenu = submenu
-        menu.addItem(doc)
+
+        menu.addItem(submenuItem(title: "新建文档", items: [
+            ("txt", #selector(createTxt)),
+            ("md", #selector(createMd)),
+        ]))
+
+        if openTarget() != nil {
+            var openItems: [(String, Selector)] = []
+            if appURL(bundleID: "com.microsoft.VSCode", name: "Visual Studio Code") != nil {
+                openItems.append(("VS Code", #selector(openInVSCode)))
+            }
+            if appURL(bundleID: "dev.zed.Zed", name: "Zed") != nil {
+                openItems.append(("Zed", #selector(openInZed)))
+            }
+            if appURL(bundleID: "com.todesktop.230313mzl4w4u92", name: "Cursor") != nil {
+                openItems.append(("Cursor", #selector(openInCursor)))
+            }
+            if appURL(bundleID: "com.apple.Terminal", name: "Terminal") != nil {
+                openItems.append(("终端", #selector(openInTerminal)))
+            }
+            if !openItems.isEmpty {
+                menu.addItem(submenuItem(title: "打开方式", items: openItems))
+            }
+        }
+
         return menu
+    }
+
+    private func submenuItem(title: String, items: [(String, Selector)]) -> NSMenuItem {
+        let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+        let submenu = NSMenu(title: "")
+        for (itemTitle, action) in items {
+            submenu.addItem(makeItem(itemTitle, action))
+        }
+        item.submenu = submenu
+        return item
     }
 
     private func makeItem(_ title: String, _ action: Selector) -> NSMenuItem {
@@ -53,6 +82,22 @@ class FinderSync: FIFinderSync {
 
     @objc private func createMd() {
         createFile(ext: "md")
+    }
+
+    @objc private func openInVSCode() {
+        openInApp(bundleID: "com.microsoft.VSCode", name: "Visual Studio Code")
+    }
+
+    @objc private func openInZed() {
+        openInApp(bundleID: "dev.zed.Zed", name: "Zed")
+    }
+
+    @objc private func openInCursor() {
+        openInApp(bundleID: "com.todesktop.230313mzl4w4u92", name: "Cursor")
+    }
+
+    @objc private func openInTerminal() {
+        openInApp(bundleID: "com.apple.Terminal", name: "Terminal")
     }
 
     private func createFile(ext: String) {
@@ -83,5 +128,34 @@ class FinderSync: FIFinderSync {
             }
         }
         return FIFinderSyncController.default().targetedURL()
+    }
+
+    private func openTarget() -> URL? {
+        // 「打开方式」只对明确的文件夹生效：空白处右键用当前目录，选中单个文件夹用它本身
+        if targetMode == .items {
+            let selected = FIFinderSyncController.default().selectedItemURLs() ?? []
+            if selected.count == 1 {
+                var isDir: ObjCBool = false
+                if FileManager.default.fileExists(atPath: selected[0].path, isDirectory: &isDir), isDir.boolValue {
+                    return selected[0]
+                }
+            }
+            return nil
+        }
+        return FIFinderSyncController.default().targetedURL()
+    }
+
+    private func appURL(bundleID: String, name: String) -> URL? {
+        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
+            return url
+        }
+        let fallback = URL(fileURLWithPath: "/Applications/\(name).app")
+        return FileManager.default.fileExists(atPath: fallback.path) ? fallback : nil
+    }
+
+    private func openInApp(bundleID: String, name: String) {
+        guard let dir = openTarget(), let app = appURL(bundleID: bundleID, name: name) else { return }
+        NSWorkspace.shared.open([dir], withApplicationAt: app, configuration: NSWorkspace.OpenConfiguration(), completionHandler: nil)
+        NSLog("[FinderNewFile] open %@ with %@", dir.path, name)
     }
 }

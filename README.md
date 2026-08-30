@@ -1,6 +1,6 @@
 # FinderNewFile
 
-一个用 FinderSync 扩展实现的访达右键菜单增强：在任意位置的**空白处**或**选中文件夹**上右键，都会出现「新建文档」菜单，可以一键新建 `txt` / `md` 文件。
+一个用 FinderSync 扩展实现的访达右键菜单增强：在任意位置的**空白处**或**选中文件夹**上右键，都会出现「新建文档」和「打开方式」两个菜单，可以一键新建 `txt` / `md` 文件，或直接用 VS Code / Zed / Cursor / 终端打开当前文件夹。
 
 > macOS 自带的“服务/快速操作”在右键空白处时不会出现，所以这个项目用 Finder 扩展（FinderSync）实现，这也是系统原生支持空白处右键菜单的机制。
 
@@ -8,6 +8,7 @@
 
 - 访达空白处右键 → 「新建文档」→ `txt` / `md`
 - 选中单个文件夹右键 → 在该文件夹内新建
+- 「打开方式」→ `VS Code` / `Zed` / `Cursor` / `终端`，在对应应用或终端中打开当前文件夹（未安装的应用自动隐藏）
 - 文件名自动避让重名（`新建.txt`、`新建 2.txt` …）
 - 新建后自动在访达中选中文件，方便直接改名
 - 无 Dock 图标，容器 App 常驻后台承载扩展
@@ -40,6 +41,7 @@ git clone <你的仓库地址> && cd FinderNewFile
 
 - 右键**空白处** → 新建文档 → `txt` / `md`（在当前目录创建）
 - 右键**单个文件夹** → 新建文档 → `txt` / `md`（在该文件夹内创建）
+- 右键**空白处或单个文件夹** → 打开方式 → `VS Code` / `Zed` / `Cursor` / `终端`（在对应应用中打开该目录）
 
 ## 卸载
 
@@ -63,7 +65,7 @@ FinderNewFile/
 │   ├── main.swift
 │   └── FinderNewFile.entitlements
 ├── FinderNewFileExtension/        # FinderSync 扩展
-│   ├── FinderSync.swift           # 菜单与文件创建逻辑
+│   ├── FinderSync.swift           # 菜单、文件创建与打开应用逻辑
 │   └── FinderNewFileExtension.entitlements
 ├── project.yml                    # xcodegen 工程定义（唯一配置来源）
 ├── build.sh                       # 构建 + 安装 + 启用
