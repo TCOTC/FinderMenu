@@ -14,6 +14,7 @@ targets:
     platform: macOS
     sources:
       - path: FinderMenu
+      - path: Shared
     dependencies:
       - target: FinderMenuExtension
         embed: true
@@ -40,6 +41,7 @@ targets:
     platform: macOS
     sources:
       - path: FinderMenuExtension
+      - path: Shared
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: local.findermenu.FinderMenuExtension

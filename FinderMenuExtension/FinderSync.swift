@@ -30,26 +30,36 @@ class FinderSync: FIFinderSync {
         }
     }
 
-    private func makeMenu() -> NSMenu {
+    private func makeMenu() -> NSMenu? {
         let menu = NSMenu(title: "")
 
-        menu.addItem(submenuItem(title: "新建文档", items: [
-            ("txt", #selector(createTxt)),
-            ("md", #selector(createMd)),
-        ]))
+        var newItems: [(String, Selector)] = []
+        if AppConfig.isEnabled(AppConfig.keyNewTxt) {
+            newItems.append(("txt", #selector(createTxt)))
+        }
+        if AppConfig.isEnabled(AppConfig.keyNewMd) {
+            newItems.append(("md", #selector(createMd)))
+        }
+        if !newItems.isEmpty {
+            menu.addItem(submenuItem(title: "新建文档", items: newItems))
+        }
 
         if openTarget() != nil {
             var openItems: [(String, Selector)] = []
-            if appURL(bundleID: "com.microsoft.VSCode", name: "Visual Studio Code") != nil {
+            if AppConfig.isEnabled(AppConfig.keyOpenVSCode),
+               appURL(bundleID: "com.microsoft.VSCode", name: "Visual Studio Code") != nil {
                 openItems.append(("VS Code", #selector(openInVSCode)))
             }
-            if appURL(bundleID: "dev.zed.Zed", name: "Zed") != nil {
+            if AppConfig.isEnabled(AppConfig.keyOpenZed),
+               appURL(bundleID: "dev.zed.Zed", name: "Zed") != nil {
                 openItems.append(("Zed", #selector(openInZed)))
             }
-            if appURL(bundleID: "com.todesktop.230313mzl4w4u92", name: "Cursor") != nil {
+            if AppConfig.isEnabled(AppConfig.keyOpenCursor),
+               appURL(bundleID: "com.todesktop.230313mzl4w4u92", name: "Cursor") != nil {
                 openItems.append(("Cursor", #selector(openInCursor)))
             }
-            if appURL(bundleID: "com.apple.Terminal", name: "Terminal") != nil {
+            if AppConfig.isEnabled(AppConfig.keyOpenTerminal),
+               appURL(bundleID: "com.apple.Terminal", name: "Terminal") != nil {
                 openItems.append(("终端", #selector(openInTerminal)))
             }
             if !openItems.isEmpty {
@@ -57,7 +67,7 @@ class FinderSync: FIFinderSync {
             }
         }
 
-        return menu
+        return menu.numberOfItems > 0 ? menu : nil
     }
 
     private func submenuItem(title: String, items: [(String, Selector)]) -> NSMenuItem {

@@ -11,7 +11,8 @@
 - 「打开方式」→ `VS Code` / `Zed` / `Cursor` / `终端`，在对应应用或终端中打开当前文件夹（未安装的应用自动隐藏）
 - 文件名自动避让重名（`新建.txt`、`新建 2.txt` …）
 - 新建后自动在访达中选中文件，方便直接改名
-- 无 Dock 图标，容器 App 常驻后台承载扩展
+- 双击 `FinderMenu.app` 打开极简配置界面，可勾选各菜单项是否显示（默认全部显示，实时生效）
+- 无 Dock 图标，配置完成后可随时关闭窗口
 
 ## 环境要求
 
@@ -43,6 +44,10 @@ git clone <你的仓库地址> && cd FinderMenu
 - 右键**单个文件夹** → 新建文档 → `txt` / `md`（在该文件夹内创建）
 - 右键**空白处或单个文件夹** → 打开方式 → `VS Code` / `Zed` / `Cursor` / `终端`（在对应应用中打开该目录）
 
+## 配置
+
+双击 `/Applications/FinderMenu.app` 打开设置窗口，取消勾选即可隐藏对应菜单项；点击「恢复默认」可重新显示全部菜单项。修改后无需重启，下次右键即生效。
+
 ## 卸载
 
 ```bash
@@ -61,9 +66,12 @@ git clone <你的仓库地址> && cd FinderMenu
 
 ```
 FinderMenu/
-├── FinderMenu/                    # 容器 App（无界面，后台运行）
+├── FinderMenu/                    # 容器 App（双击打开配置界面）
 │   ├── main.swift
+│   ├── AppDelegate.swift          # 配置窗口 UI
 │   └── FinderMenu.entitlements
+├── Shared/
+│   └── AppConfig.swift            # 菜单项开关定义与读写（App 与扩展共享）
 ├── FinderMenuExtension/           # FinderSync 扩展
 │   ├── FinderSync.swift           # 菜单、文件创建与打开应用逻辑
 │   └── FinderMenuExtension.entitlements

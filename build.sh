@@ -30,7 +30,8 @@ xcodebuild -project FinderMenu.xcodeproj \
   -scheme FinderMenu \
   -configuration Release \
   -derivedDataPath build \
-  CODE_SIGN_IDENTITY="$IDENT" \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
   build
 
 APP_BUILD="build/Build/Products/Release/${APP_NAME}.app"
