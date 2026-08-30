@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-APP_NAME="FinderNewFile"
-EXT_ID="local.findernewfile.FinderNewFileExtension"
+APP_NAME="FinderMenu"
+EXT_ID="local.findermenu.FinderMenuExtension"
 APP_PATH="/Applications/${APP_NAME}.app"
 
 echo "==> 停用 Finder 扩展"

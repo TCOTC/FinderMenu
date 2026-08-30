@@ -1,6 +1,6 @@
-name: FinderNewFile
+name: FinderMenu
 options:
-  bundleIdPrefix: local.findernewfile
+  bundleIdPrefix: local.findermenu
   deploymentTarget:
     macOS: "14.0"
 settings:
@@ -9,25 +9,25 @@ settings:
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
 targets:
-  FinderNewFile:
+  FinderMenu:
     type: application
     platform: macOS
     sources:
-      - path: FinderNewFile
+      - path: FinderMenu
     dependencies:
-      - target: FinderNewFileExtension
+      - target: FinderMenuExtension
         embed: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: local.findernewfile
-        PRODUCT_NAME: FinderNewFile
-        CODE_SIGN_ENTITLEMENTS: FinderNewFile/FinderNewFile.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: local.findermenu
+        PRODUCT_NAME: FinderMenu
+        CODE_SIGN_ENTITLEMENTS: FinderMenu/FinderMenu.entitlements
     info:
-      path: FinderNewFile/Info.plist
+      path: FinderMenu/Info.plist
       properties:
-        CFBundleName: FinderNewFile
-        CFBundleDisplayName: FinderNewFile
-        CFBundleIdentifier: local.findernewfile
+        CFBundleName: FinderMenu
+        CFBundleDisplayName: FinderMenu
+        CFBundleIdentifier: local.findermenu
         CFBundleVersion: "1"
         CFBundleShortVersionString: "1.0"
         CFBundlePackageType: APPL
@@ -35,22 +35,22 @@ targets:
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSPrincipalClass: NSApplication
         LSUIElement: true
-  FinderNewFileExtension:
+  FinderMenuExtension:
     type: app-extension
     platform: macOS
     sources:
-      - path: FinderNewFileExtension
+      - path: FinderMenuExtension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: local.findernewfile.FinderNewFileExtension
-        PRODUCT_NAME: FinderNewFileExtension
-        CODE_SIGN_ENTITLEMENTS: FinderNewFileExtension/FinderNewFileExtension.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: local.findermenu.FinderMenuExtension
+        PRODUCT_NAME: FinderMenuExtension
+        CODE_SIGN_ENTITLEMENTS: FinderMenuExtension/FinderMenuExtension.entitlements
     info:
-      path: FinderNewFileExtension/Info.plist
+      path: FinderMenuExtension/Info.plist
       properties:
-        CFBundleName: FinderNewFileExtension
-        CFBundleDisplayName: FinderNewFileExtension
-        CFBundleIdentifier: local.findernewfile.FinderNewFileExtension
+        CFBundleName: FinderMenuExtension
+        CFBundleDisplayName: FinderMenuExtension
+        CFBundleIdentifier: local.findermenu.FinderMenuExtension
         CFBundleVersion: "1"
         CFBundleShortVersionString: "1.0"
         CFBundlePackageType: XPC!
@@ -59,5 +59,5 @@ targets:
         LSUIElement: true
         NSExtension:
           NSExtensionPointIdentifier: com.apple.FinderSync
-          NSExtensionPrincipalClass: FinderNewFileExtension.FinderSync
+          NSExtensionPrincipalClass: FinderMenuExtension.FinderSync
           NSExtensionAttributes: {}

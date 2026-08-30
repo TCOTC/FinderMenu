@@ -1,4 +1,4 @@
-# FinderNewFile
+# FinderMenu
 
 一个用 FinderSync 扩展实现的访达右键菜单增强：在任意位置的**空白处**或**选中文件夹**上右键，都会出现「新建文档」和「打开方式」两个菜单，可以一键新建 `txt` / `md` 文件，或直接用 VS Code / Zed / Cursor / 终端打开当前文件夹。
 
@@ -22,7 +22,7 @@
 ## 构建与安装
 
 ```bash
-git clone <你的仓库地址> && cd FinderNewFile
+git clone <你的仓库地址> && cd FinderMenu
 ./build.sh
 ```
 
@@ -33,7 +33,7 @@ git clone <你的仓库地址> && cd FinderNewFile
 3. 安装到 `/Applications` 并注册、启用 Finder 扩展
 4. 重启 Finder
 
-如果右键菜单没有立即出现，在 **系统设置 → 通用 → 登录项与扩展 → Finder 扩展** 中确认 `FinderNewFileExtension` 已开启，然后重启访达。
+如果右键菜单没有立即出现，在 **系统设置 → 通用 → 登录项与扩展 → Finder 扩展** 中确认 `FinderMenuExtension` 已开启，然后重启访达。
 
 ## 使用
 
@@ -49,24 +49,24 @@ git clone <你的仓库地址> && cd FinderNewFile
 ./uninstall.sh
 ```
 
-或手动：系统设置中关闭该 Finder 扩展，删除 `/Applications/FinderNewFile.app`，重启访达。
+或手动：系统设置中关闭该 Finder 扩展，删除 `/Applications/FinderMenu.app`，重启访达。
 
 ## 说明与注意事项
 
 - macOS 26 起系统强制要求扩展启用沙盒，本项目已为扩展开启沙盒，并附带 `com.apple.security.temporary-exception.files.absolute-path.read-write = /` 例外以允许在任意目录创建文件。该配置仅适用于本机/个人分发，不能上架 App Store。
-- 在“桌面 / 文稿 / 下载”等受系统保护的目录首次使用时，如果系统弹出权限询问，请点击允许；也可以在 **系统设置 → 隐私与安全性 → 文件与文件夹** 中给 FinderNewFileExtension 开启访问。
-- 如需避免与其他构建者的扩展冲突，可修改 `project.yml` 中的 `bundleIdPrefix`（默认 `local.findernewfile`），改后需同步修改 `build.sh` / `uninstall.sh` 中的 `EXT_ID`。
+- 在“桌面 / 文稿 / 下载”等受系统保护的目录首次使用时，如果系统弹出权限询问，请点击允许；也可以在 **系统设置 → 隐私与安全性 → 文件与文件夹** 中给 FinderMenuExtension 开启访问。
+- 如需避免与其他构建者的扩展冲突，可修改 `project.yml` 中的 `bundleIdPrefix`（默认 `local.findermenu`），改后需同步修改 `build.sh` / `uninstall.sh` 中的 `EXT_ID`。
 
 ## 项目结构
 
 ```
-FinderNewFile/
-├── FinderNewFile/                 # 容器 App（无界面，后台运行）
+FinderMenu/
+├── FinderMenu/                    # 容器 App（无界面，后台运行）
 │   ├── main.swift
-│   └── FinderNewFile.entitlements
-├── FinderNewFileExtension/        # FinderSync 扩展
+│   └── FinderMenu.entitlements
+├── FinderMenuExtension/           # FinderSync 扩展
 │   ├── FinderSync.swift           # 菜单、文件创建与打开应用逻辑
-│   └── FinderNewFileExtension.entitlements
+│   └── FinderMenuExtension.entitlements
 ├── project.yml                    # xcodegen 工程定义（唯一配置来源）
 ├── build.sh                       # 构建 + 安装 + 启用
 ├── uninstall.sh                   # 卸载

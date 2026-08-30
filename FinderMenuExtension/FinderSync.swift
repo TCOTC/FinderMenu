@@ -14,7 +14,7 @@ class FinderSync: FIFinderSync {
         super.init()
         // 监控整个磁盘，让菜单在任意位置的空白处右键都能出现
         FIFinderSyncController.default().directoryURLs = [URL(fileURLWithPath: "/", isDirectory: true)]
-        NSLog("[FinderNewFile] extension loaded from %@", Bundle.main.bundlePath)
+        NSLog("[FinderMenu] extension loaded from %@", Bundle.main.bundlePath)
     }
 
     override func menu(for menuKind: FIMenuKind) -> NSMenu? {
@@ -109,10 +109,10 @@ class FinderSync: FIFinderSync {
             i += 1
         }
         if FileManager.default.createFile(atPath: url.path, contents: Data(), attributes: nil) {
-            NSLog("[FinderNewFile] created %@", url.path)
+            NSLog("[FinderMenu] created %@", url.path)
             NSWorkspace.shared.activateFileViewerSelecting([url])
         } else {
-            NSLog("[FinderNewFile] failed to create %@", url.path)
+            NSLog("[FinderMenu] failed to create %@", url.path)
         }
     }
 
@@ -156,6 +156,6 @@ class FinderSync: FIFinderSync {
     private func openInApp(bundleID: String, name: String) {
         guard let dir = openTarget(), let app = appURL(bundleID: bundleID, name: name) else { return }
         NSWorkspace.shared.open([dir], withApplicationAt: app, configuration: NSWorkspace.OpenConfiguration(), completionHandler: nil)
-        NSLog("[FinderNewFile] open %@ with %@", dir.path, name)
+        NSLog("[FinderMenu] open %@ with %@", dir.path, name)
     }
 }
