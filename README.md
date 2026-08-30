@@ -48,6 +48,8 @@ git clone <你的仓库地址> && cd FinderMenu
 
 双击 `/Applications/FinderMenu.app` 打开设置窗口，取消勾选即可隐藏对应菜单项；点击「恢复默认」可重新显示全部菜单项。修改后无需重启，下次右键即生效。
 
+配置保存在 `~/.config/findermenu/config.json`，App 与扩展通过文件共享（不使用 App Group，避免 macOS 15+ 的“访问其他 App 数据”隐私弹窗）。
+
 ## 卸载
 
 ```bash
@@ -58,7 +60,7 @@ git clone <你的仓库地址> && cd FinderMenu
 
 ## 说明与注意事项
 
-- macOS 26 起系统强制要求扩展启用沙盒，本项目已为扩展开启沙盒，并附带 `com.apple.security.temporary-exception.files.absolute-path.read-write = /` 例外以允许在任意目录创建文件。该配置仅适用于本机/个人分发，不能上架 App Store。
+- macOS 26 起系统强制要求扩展启用沙盒，本项目已为 App 与扩展开启沙盒，并附带 `com.apple.security.temporary-exception.files.absolute-path.read-write = /` 例外，以允许在任意目录创建文件、读写配置文件。该配置仅适用于本机/个人分发，不能上架 App Store。
 - 在“桌面 / 文稿 / 下载”等受系统保护的目录首次使用时，如果系统弹出权限询问，请点击允许；也可以在 **系统设置 → 隐私与安全性 → 文件与文件夹** 中给 FinderMenuExtension 开启访问。
 - 如需避免与其他构建者的扩展冲突，可修改 `project.yml` 中的 `bundleIdPrefix`（默认 `local.findermenu`），改后需同步修改 `build.sh` / `uninstall.sh` 中的 `EXT_ID`。
 

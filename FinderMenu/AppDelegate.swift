@@ -82,10 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func resetAll() {
-        let defaults = UserDefaults(suiteName: AppConfig.suiteName)
-        for key in AppConfig.allKeys {
-            defaults?.removeObject(forKey: key)
-        }
+        AppConfig.reset()
         for subview in window?.contentView?.subviews ?? [] {
             guard let button = subview as? NSButton,
                   let key = button.identifier?.rawValue,
